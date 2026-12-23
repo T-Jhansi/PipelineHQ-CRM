@@ -1,0 +1,28 @@
+{% extends "crm/base.html" %}
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <h1 class="text-2xl font-extrabold text-slate-900">Leads <span class="text-base font-semibold text-slate-400">({{ leads|length }})</span></h1>
+  <a href="{% url 'export_csv' %}?{{ querystring }}" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold hover:bg-slate-50">Export CSV</a>
+</div>
+<form method="get" class="mt-4 flex flex-wrap gap-2 text-sm">
+  <input name="q" value="{{ q }}" placeholder="Search name, company, email" class="w-64 rounded-lg border border-slate-300 px-3 py-1.5">
+  <select name="status" class="rounded-lg border border-slate-300 px-3 py-1.5"><option value="">All stages</option>{% for k, l in statuses %}<option value="{{ k }}" {% if k == status %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="owner" class="rounded-lg border border-slate-300 px-3 py-1.5"><option value="">All owners</option>{% for o in owners %}<option {% if o == owner %}selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+  <button class="rounded-lg bg-slate-900 px-4 py-1.5 font-semibold text-white">Filter</button>
+</form>
+<div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+  <table class="w-full text-left text-sm">
+    <thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="px-4 py-2">Name</th><th class="px-4 py-2">Company</th><th class="px-4 py-2">Stage</th><th class="px-4 py-2">Value</th><th class="px-4 py-2">Owner</th><th class="px-4 py-2">Source</th></tr></thead>
+    <tbody class="divide-y divide-slate-100">
+      {% for l in leads %}
+      <tr class="hover:bg-slate-50">
+        <td class="px-4 py-2 font-semibold"><a href="{% url 'lead_detail' l.pk %}" class="hover:text-blue-600">{{ l.name }}</a></td>
+        <td class="px-4 py-2 text-slate-600">{{ l.company }}</td>
+        <td class="px-4 py-2"><span class="rounded-full px-2 py-0.5 text-xs font-semibold {% if l.status == 'won' %}bg-emerald-100 text-emerald-700{% elif l.status == 'lost' %}bg-rose-100 text-rose-700{% else %}bg-blue-50 text-blue-700{% endif %}">{{ l.get_status_display }}</span></td>
+        <td class="px-4 py-2">₹{{ l.value|floatformat:0 }}</td><td class="px-4 py-2">{{ l.owner }}</td><td class="px-4 py-2 text-slate-500">{{ l.get_source_display }}</td>
+      </tr>
+      {% empty %}<tr><td colspan="6" class="px-4 py-8 text-center text-slate-500">No leads match.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
