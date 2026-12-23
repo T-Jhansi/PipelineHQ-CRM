@@ -4,6 +4,20 @@ A small sales CRM built with Django and PostgreSQL/SQLite to show how a lead pip
 
 **Live demo:** https://pipelinehq-demo.vercel.app/ (fictional sample data, no login, resets on cold start or with the "Reset demo data" link)
 
+## Screenshots
+
+**Dashboard**: pipeline value, won revenue, win rate, stages, sources and overdue follow-ups
+
+![Dashboard](docs/dashboard.png)
+
+**Pipeline board**: move deals between stages with one click
+
+![Pipeline board](docs/pipeline.png)
+
+**Leads**: search, filter by stage and owner, export to CSV
+
+![Leads list](docs/leads.png)
+
 ## Features
 - **Dashboard:** open pipeline value, won revenue, win rate, leads by stage and source, overdue follow-ups, recent activity
 - **Pipeline board:** kanban-style columns (New, Contacted, Qualified, Proposal Sent, Won, Lost); move deals with one click
