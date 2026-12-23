@@ -1,10 +1,11 @@
 {% extends "crm/base.html" %}
+{% load humanize %}
 {% block content %}
 <h1 class="text-2xl font-extrabold text-slate-900">Sales dashboard</h1>
 <div class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
   <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Total leads</p><p class="mt-1 text-2xl font-extrabold">{{ total }}</p></div>
-  <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Open pipeline value</p><p class="mt-1 text-2xl font-extrabold">₹{{ open_value|floatformat:0 }}</p></div>
-  <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Won revenue</p><p class="mt-1 text-2xl font-extrabold text-emerald-600">₹{{ won_value|floatformat:0 }}</p></div>
+  <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Open pipeline value</p><p class="mt-1 text-2xl font-extrabold">₹{{ open_value|intcomma }}</p></div>
+  <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Won revenue</p><p class="mt-1 text-2xl font-extrabold text-emerald-600">₹{{ won_value|intcomma }}</p></div>
   <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-semibold text-slate-500">Win rate (won vs lost)</p><p class="mt-1 text-2xl font-extrabold">{{ conversion }}%</p></div>
 </div>
 <div class="mt-6 grid gap-6 lg:grid-cols-3">
